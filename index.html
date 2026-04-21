@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الغرفة الغامضة</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background-color: black;
+      color: white;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      background: #222;
+      color: white;
+      border: 1px solid white;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 id="story">استيقظتِ في غرفة مظلمة... الباب مقفل  وش تسوين؟</h2>
+
+  <button onclick="door()">أفحص الباب</button>
+  <button onclick="box()">أفحص الصندوق</button>
+
+  <script>
+    function door() {
+      document.getElementById("story").innerText =
+        "الباب مقفل بكود ... تحتاجين رقم";
+
+      document.querySelectorAll("button")[0].innerText = "أبحث عن الكود";
+      document.querySelectorAll("button")[1].innerText = "أحاول أكسره";
+
+      document.querySelectorAll("button")[0].onclick = findCode;
+      document.querySelectorAll("button")[1].onclick = breakDoor;
+    }
+
+    function box() {
+      document.getElementById("story").innerText =
+        "لقيتي صندوق فيه ورقة مكتوب فيها: 1234 ";
+
+      document.querySelectorAll("button")[0].innerText = "أستخدم الكود";
+      document.querySelectorAll("button")[1].innerText = "أتجاهل";
+
+      document.querySelectorAll("button")[0].onclick = win;
+      document.querySelectorAll("button")[1].onclick = lose;
+    }
+
+    function findCode() {
+      document.getElementById("story").innerText =
+        "دورتي كثير... لكن ما لقيتي شي ";
+
+      document.querySelectorAll("button")[0].style.display = "none";
+      document.querySelectorAll("button")[1].innerText = "النهاية";
+    }
+
+    function breakDoor() {
+      document.getElementById("story").innerText =
+        "انكسر الباب فجأة... بس طلع في حارس  نهاية سيئة";
+
+    }
+
+    function win() {
+      document.getElementById("story").innerText =
+        "فتح الباب! وطلعتي بسلام  نهاية حلوة";
+
+    }
+
+    function lose() {
+      document.getElementById("story").innerText =
+        "تجاهلتي الكود... وضاع وقتك  نهاية سيئة";
+
+    }
+  </script>
+
+</body>
+</html>
+ 
